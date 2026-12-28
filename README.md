@@ -20,5 +20,25 @@ Vision-language model (VLM) adaptation for radiology report generation (RRG) has
 <img src="figures/variants.png" alt="Variants" width="800"/> 
 </div>
 
-*Figure 1:  Three variations of the proposed approach: (a) V-1: prefix includes image embeddings and involves LLM fine-tuning (suitable for smaller LLMs), (b) V-2: prefix includes image embeddings with frozen LLM (suitable for larger LLMs), and (c) V-3: prefix includes image embeddings and classification logits with frozen LLM.*
+*Figure 2:  Three variations of the proposed approach: (a) V-1: prefix includes image embeddings and involves LLM fine-tuning (suitable for smaller LLMs), (b) V-2: prefix includes image embeddings with frozen LLM (suitable for larger LLMs), and (c) V-3: prefix includes image embeddings and classification logits with frozen LLM.*
+
+## 2. RAD3D-Prefix Architecture
+
+- RAD3D-Prefix has three main components: a pretrained, frozen 3D image encoder (f<sub>e</sub>), a lightweight, trainable transformer-based projection network (f<sub>m</sub>), and a frozen LLM text decoder (f<sub>d</sub>).
+
+- The image encoder extracts raw 3D visual embeddings from each CT scan. To give the model explicit clinical context, we also extract multi-anomaly classification logits from a separate pretrained classification head on the encoder, and concatenate them directly with those visual embeddings.
+
+- Our trainable projection network takes this combined visual-and-clinical vector and maps it into a structured sequence of prefix embeddings inside the LLM's token space. This lets the frozen decoder generate the full radiology report grounded in both visual features and explicit diagnostic cues.
+
+
+
+<div align="center">
+<img src="figures/intro2.png" alt="RAD3D-Prefix" width="800"/> 
+</div>
+
+*Figure 3:  Overview of the proposed RAD3D-Prefix model. The model aligns the image encoder’s output and the classification logits to the text embedding space via a lightweight projection network.*
+
+
+
+
 
